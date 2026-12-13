@@ -1,17 +1,74 @@
 import os
 import pandas as pd
 
-BASIN_CAPTION = (
-    "Beyond the Headlines: Discovering the Unobserved — Konya Closed Basin Pilot "
-    "(AFAD 2026 reported totals: Konya 702, Karaman 29, Aksaray 8; prototype sample/test table)"
-)
-
-SCIENTIFIC_NOTE = (
-    "**Scientific Note:** Similarity reflects feature similarity to the reference region, "
-    "not sinkhole probability. Purple 'Blind Spot' regions indicate elevated susceptibility "
-    "indicators paired with incomplete data coverage—prioritized for further investigation rather "
-    "than assumed high hazard."
-)
+TEXTS = {
+    "EN": {
+        "caption": (
+            "Beyond the Headlines: Discovering the Unobserved — Konya Closed Basin Pilot "
+            "(AFAD 2026 reported totals: Konya 702, Karaman 29, Aksaray 8; prototype sample/test table)"
+        ),
+        "scientific_note": (
+            "**Scientific Note:** Similarity reflects feature similarity to the reference region, "
+            "not sinkhole probability. Purple 'Blind Spot' regions indicate elevated susceptibility "
+            "indicators paired with incomplete data coverage—prioritized for further investigation rather "
+            "than assumed high hazard."
+        ),
+        "sidebar_header": "Analysis Controls",
+        "ref_label": "Select Reference Region",
+        "layer_label": "Map Layer",
+        "active_dataset": "Active Dataset",
+        "comparison_header": "Regional Comparison",
+        "expander_title": "Data Sources & Variable Dictionary",
+        "registry_title": "**Source Registry**",
+        "dict_title": "**Variable Dictionary**",
+        "layers": {
+            "status": "Blind Spot Status",
+            "similarity": "Condition Similarity (%)",
+            "susceptibility": "Susceptibility Score",
+            "coverage": "Data Coverage (%)",
+        },
+        "table_cols": {
+            "region": "Region",
+            "status": "Status",
+            "susceptibility_score": "Susceptibility",
+            "similarity_score": "Similarity (%)",
+            "data_coverage": "Coverage (%)",
+        },
+    },
+    "TR": {
+        "caption": (
+            "Manşetlerin Ötesinde: Gözlemlenmeyeni Keşfetmek — Konya Kapalı Havzası Pilotu "
+            "(AFAD 2026 bildirilen toplamlar: Konya 702, Karaman 29, Aksaray 8; prototip örnek/test tablosu)"
+        ),
+        "scientific_note": (
+            "**Bilimsel Not:** Benzerlik skoru, obruk oluşum olasılığını değil referans bölgeye olan "
+            "çevresel özellik benzerliğini yansıtır. Mor renkli 'Kör Nokta' bölgeleri, yüksek duyarlılık "
+            "göstergeleriyle birlikte eksik veri kapsamına sahip alanlardır; kesin yüksek tehlike varsayımı "
+            "yerine öncelikli saha ve veri incelemesi için işaretlenmiştir."
+        ),
+        "sidebar_header": "Analiz Kontrolleri",
+        "ref_label": "Referans Bölge Seçin",
+        "layer_label": "Harita Katmanı",
+        "active_dataset": "Aktif Veri Seti",
+        "comparison_header": "Bölgesel Karşılaştırma",
+        "expander_title": "Veri Kaynakları ve Değişken Sözlüğü",
+        "registry_title": "**Kaynak Kayıt Tablosu**",
+        "dict_title": "**Değişken Sözlüğü**",
+        "layers": {
+            "status": "Kör Nokta Durumu",
+            "similarity": "Koşul Benzerliği (%)",
+            "susceptibility": "Duyarlılık Skoru",
+            "coverage": "Veri Kapsamı (%)",
+        },
+        "table_cols": {
+            "region": "Bölge",
+            "status": "Durum",
+            "susceptibility_score": "Duyarlılık",
+            "similarity_score": "Benzerlik (%)",
+            "data_coverage": "Veri Kapsamı (%)",
+        },
+    },
+}
 
 DEFAULT_SOURCE_REGISTRY = pd.DataFrame({
     "source": [
