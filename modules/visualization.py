@@ -111,10 +111,62 @@ def render_basin_map(
     dark_basemap: bool = True,
     height: int = 500,
 ) -> None:
-    # CartoDB API anahtari istediginden her iki secenekte de anahtarsiz altlik kullanilir
     tiles = "OpenStreetMap"
 
     if df.empty:
         m = folium.Map(location=[38.1, 33.3], zoom_start=8, tiles=tiles)
         _add_legend(m, layer_key, lang)
-        st_folium(m, use_
+        st_folium(m, use_container_width=True, height=height)
+        return
+
+    center_lat = float(df["lat"].mean())
+    center_lon = float(df["lon"].mean())
+    m = folium.Map(location=[center_lat, center_lon], zoom_start=8, tiles=tiles)
+
+    for _, row in df.iterrows():
+        missing = [c for c in COVERAGE_COLS if c in df.columns and pd.isna(row[c])]
+        none_text = "Yok" if lang == "TR" else "None"
+        missing_text = ", ".join(missing) if missing else none_text
+        sinkhole_val = row.get("sinkhole_records", float("nan"))
+        na_text = "Veri Yok" if lang == "TR" else "N/A"
+        sinkhole_text = na_text if pd.isna(sinkhole_val) else str(int(sinkhole_val))
+        display_status = translate_status(row["status"], lang)
+        is_ref = str(row["region"]) == str(ref_region)
+        border_color = "#FACC15" if is_ref else "#E5E7EB"
+        radius = 15 if is_ref else 12
+
+        if lang == "TR":
+            popup_html = (
+                f"<b>{row['region']}</b><br>"
+                f"Durum: <b>{display_status}</b><br>"
+                f"Duyarlılık Skoru: {float(row['susceptibility_score']):.2f}<br>"
+                f"{ref_region} ile Benzerlik: %{row['similarity_score']}<br>"
+                f"Veri Kapsamı: %{int(row['data_coverage'])}<br>"
+                f"Obruk Kaydı: {sinkhole_text}<br>"
+                f"Eksik Değişkenler: {missing_text}"
+            )
+        else:
+            popup_html = (
+                f"<b>{row['region']}</b><br>"
+                f"Status: <b>{display_status}</b><br>"
+                f"Susceptibility Score: {float(row['susceptibility_score']):.2f}<br>"
+                f"Similarity to {ref_region}: {row['similarity_score']}%<br>"
+                f"Data Coverage: {int(row['data_coverage'])}%<br>"
+                f"Sinkhole Records: {sinkhole_text}<br>"
+                f"Missing Variables: {missing_text}"
+            )
+
+        folium.CircleMarker(
+            location=[float(row["lat"]), float(row["lon"])],
+            radius=radius,
+            color=border_color,
+            weight=3 if is_ref else 1.5,
+            fill=True,
+            fill_color=pick_marker_color(row, layer_key),
+            fill_opacity=0.82,
+            popup=folium.Popup(popup_html, max_width=290),
+            tooltip=f"{row['region']} — {display_status}",
+        ).add_to(m)
+
+    _add_legend(m, layer_key, lang)
+    st_folium(m, use_container_width=True, height=height)
