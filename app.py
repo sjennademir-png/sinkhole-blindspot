@@ -12,7 +12,7 @@ from modules.data_sources import (
 from modules.visualization import render_basin_map, translate_status
 
 st.set_page_config(
-    page_title="SINKHOLE INTELLIGENCE",
+    page_title="SINKHOLE BLINDSPOT",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -22,7 +22,7 @@ st.markdown(
     <style>
         .block-container {
             padding-top: 1.6rem;
-            padding-bottom: 2.2rem;
+            padding-bottom: 3.2rem;
         }
         [data-testid="stMetric"] {
             background-color: rgba(22, 27, 34, 0.85);
@@ -33,7 +33,24 @@ st.markdown(
         [data-testid="stSidebar"] .stRadio > div {
             gap: 0.35rem;
         }
+        .gen-pusula-badge {
+            position: fixed;
+            right: 18px;
+            bottom: 14px;
+            z-index: 9999;
+            background: rgba(17, 24, 39, 0.88);
+            color: #E5E7EB;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+            backdrop-filter: blur(4px);
+            pointer-events: none;
+        }
     </style>
+    <div class="gen-pusula-badge">-by Genç Pusula</div>
     """,
     unsafe_allow_html=True,
 )
@@ -46,7 +63,7 @@ lang_choice = st.sidebar.radio(
 lang = "TR" if lang_choice == "Türkçe" else "EN"
 t = TEXTS[lang]
 
-st.title("SINKHOLE INTELLIGENCE")
+st.title("SINKHOLE BLINDSPOT")
 st.caption(t["caption"])
 
 raw_df, data_source_label = load_basin_data()
