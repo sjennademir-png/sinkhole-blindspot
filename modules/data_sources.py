@@ -18,9 +18,15 @@ TEXTS = {
         "layer_label": "Map Layer",
         "active_dataset": "Active Dataset",
         "comparison_header": "Regional Comparison",
-        "expander_title": "Data Sources & Variable Dictionary",
+        "expander_title": "Data Sources, Methodology & References",
         "registry_title": "**Source Registry**",
         "dict_title": "**Variable Dictionary**",
+        "findings_title": "**Key Hydrogeological & Subsidence Context**",
+        "refs_title": "**References**",
+        "kpi_regions": "Analyzed Regions",
+        "kpi_blind_spots": "Blind Spot Regions",
+        "kpi_avg_coverage": "Avg. Data Coverage",
+        "kpi_ref_region": "Reference Region",
         "layers": {
             "status": "Blind Spot Status",
             "similarity": "Condition Similarity (%)",
@@ -33,6 +39,8 @@ TEXTS = {
             "susceptibility_score": "Susceptibility",
             "similarity_score": "Similarity (%)",
             "data_coverage": "Coverage (%)",
+            "missing_variables": "Missing Vars",
+            "recommended_action": "Priority Action",
         },
     },
     "TR": {
@@ -51,9 +59,15 @@ TEXTS = {
         "layer_label": "Harita Katmanı",
         "active_dataset": "Aktif Veri Seti",
         "comparison_header": "Bölgesel Karşılaştırma",
-        "expander_title": "Veri Kaynakları ve Değişken Sözlüğü",
+        "expander_title": "Veri Kaynakları, Bilimsel Arka Plan ve Kaynakça",
         "registry_title": "**Kaynak Kayıt Tablosu**",
         "dict_title": "**Değişken Sözlüğü**",
+        "findings_title": "**Havza, Yeraltı Suyu ve Zemin Deformasyonu Özeti**",
+        "refs_title": "**Kaynakça**",
+        "kpi_regions": "İncelenen Bölge",
+        "kpi_blind_spots": "Kör Nokta Bölgesi",
+        "kpi_avg_coverage": "Ort. Veri Kapsamı",
+        "kpi_ref_region": "Referans Bölge",
         "layers": {
             "status": "Kör Nokta Durumu",
             "similarity": "Koşul Benzerliği (%)",
@@ -66,15 +80,39 @@ TEXTS = {
             "susceptibility_score": "Duyarlılık",
             "similarity_score": "Benzerlik (%)",
             "data_coverage": "Veri Kapsamı (%)",
+            "missing_variables": "Eksik Değişkenler",
+            "recommended_action": "Öncelikli Aksiyon",
         },
     },
 }
+
+SCIENTIFIC_FINDINGS = {
+    "TR": [
+        "AFAD 2026 Obruk Duyarlılık Haritası güncellemelerinde havzada 739 (Konya 702, Karaman 29, Aksaray 8) ve devamında 741 obruk tespit edildiği; Konya'daki obrukların 380'inin kuyu tipi olduğu bildirilmektedir.",
+        "Yoğun yeraltı suyu çekilmesi bazı kesimlerde son 30 yılda 50 metreye varan seviye düşüşlerine, akış yönü değişimlerine ve tuzlu su ilerlemesiyle tuzlanma riskine yol açmaktadır.",
+        "PS-InSAR / SBAS ve GNSS çalışmaları, litolojik yapı (Kuvaterner çökelleri, karbonatlı/kırıntılı birimler) ve tarımsal sulama baskısına bağlı yüzey çökmelerini ve kuyu tipi obruk tetiklenmesini göstermektedir.",
+    ],
+    "EN": [
+        "AFAD 2026 Sinkhole Susceptibility Map updates reported 739 sinkholes (Konya 702, Karaman 29, Aksaray 8) and subsequently 741 across the basin, with 380 well-type sinkholes noted in Konya.",
+        "Intensive groundwater extraction has caused level drops reaching up to 50 m over 30 years in some areas, flow-direction shifts, and salinization risk from saline water intrusion.",
+        "PS-InSAR / SBAS and GNSS observations link surface subsidence and well-type sinkhole triggers to lithology (Quaternary deposits, carbonate/clastic units) and agricultural water demand.",
+    ],
+}
+
+REFERENCES = [
+    "Anadolu Ajansı (AA) — 11 Ağustos 2026: AFAD'ın çalışmasında Konya Kapalı Havzası'nda 739 obruk tespit edildi.",
+    "TRT Haber — 25 Eylül 2026: Obruk Duyarlılık Haritası'nda çalışmalar tamamlandı.",
+    "Anadolu Ajansı (AA) — 27 Kasım 2026: Konya Kapalı Havzasında su çekilmesi tuzlanma riskini artırıyor.",
+    "MTA Genel Müdürlüğü: Obruk Araştırmaları — Jeoloji Araştırmaları (mta.gov.tr).",
+    "Geomatik Dergisi (2025, 10(3), 304–315): Konya İli Zemin Çökmelerinin PS-InSAR Yöntemi ile Değerlendirilmesi ve Litolojik Özelliklerle İlişkisi.",
+    "Environmental Monitoring and Assessment (2021, 193(4):174): Monitoring of land subsidence due to excessive groundwater extraction using small baseline subset technique in Konya, Turkey.",
+]
 
 DEFAULT_SOURCE_REGISTRY = pd.DataFrame({
     "source": [
         "AFAD (2026 reported basin totals)",
         "Prototype Basin Sample Table",
-        "Literature & Hydrogeological Context",
+        "MTA & Hydrogeological Literature",
         "DSİ Well / Groundwater Records",
     ],
     "type": [
@@ -84,9 +122,9 @@ DEFAULT_SOURCE_REGISTRY = pd.DataFrame({
         "Institutional Request Required",
     ],
     "verification_status": [
-        "Referenced in header caption",
+        "Referenced in header caption & findings",
         "Active prototype table",
-        "Conceptual indicator basis",
+        "Conceptual indicator & subsidence basis",
         "Not directly embedded in prototype",
     ],
 })
