@@ -64,7 +64,11 @@ selected_layer_key = st.sidebar.radio(
 )
 
 basemap_label = "Harita Altlığı" if lang == "TR" else "Basemap Style"
-basemap_options = ["Koyu (CartoDB)", "Açık (OpenStreetMap)"] if lang == "TR" else ["Dark (CartoDB)", "Light (OpenStreetMap)"]
+basemap_options = (
+    ["Koyu (CartoDB)", "Açık (OpenStreetMap)"]
+    if lang == "TR"
+    else ["Dark (CartoDB)", "Light (OpenStreetMap)"]
+)
 selected_basemap = st.sidebar.selectbox(basemap_label, basemap_options, index=0)
 dark_basemap = selected_basemap.startswith(("Koyu", "Dark"))
 
@@ -73,18 +77,17 @@ st.sidebar.caption(f"{t['active_dataset']}: `{data_source_label}`")
 
 analyzed_df = run_basin_analysis(raw_df, ref_region, lang=lang)
 
-blind_spot_count = int(
-    analyzed_df["status"].astype(str).str.contains("Blind Spot", na=False).sum()
-) if not analyzed_df.empty and "status" in analyzed_df.columns else 0
-avg_coverage = (
-    f"%{int(round(float(analyzed_df['data_coverage'].mean())))}"
-    if lang == "TR" and not analyzed_df.empty and "data_coverage" in analyzed_df.columns
-    else (
-        f"{int(round(float(analyzed_df['data_coverage'].mean())))}%"
-        if not analyzed_df.empty and "data_coverage" in analyzed_df.columns
-        else "—"
-    )
+blind_spot_count = (
+    int(analyzed_df["status"].astype(str).str.contains("Blind Spot", na=False).sum())
+    if not analyzed_df.empty and "status" in analyzed_df.columns
+    else 0
 )
+
+if not analyzed_df.empty and "data_coverage" in analyzed_df.columns:
+    avg_num = int(round(float(analyzed_df["data_coverage"].mean())))
+    avg_coverage = f"%{avg_num}" if lang == "TR" else f"{avg_num}%"
+else:
+    avg_coverage = "—"
 
 k1, k2, k3, k4 = st.columns(4)
 k1.metric(t["kpi_regions"], len(analyzed_df))
@@ -109,8 +112,12 @@ with col1:
 with col2:
     st.subheader(t["comparison_header"])
     if not analyzed_df.empty:
-        display_df = analyzed_df.sort_values(by="susceptibility_score", ascending=False).copy()
-        display_df["status"] = display_df["status"].apply(lambda s: translate_status(s, lang))
+        display_df = analyzed_df.sort_values(
+            by="susceptibility_score", ascending=False
+        ).copy()
+        display_df["status"] = display_df["status"].apply(
+            lambda s: translate_status(s, lang)
+        )
 
         display_cols = [
             "region",
@@ -147,4 +154,7 @@ with st.expander(t["expander_title"], expanded=False):
     c_src, c_dict = st.columns(2, gap="large")
     with c_src:
         st.markdown(t["registry_title"])
-        st.
+        st.dataframe(load_source_registry(), use_container_width=True, hide_index=True)
+    with c_dict:
+        st.markdown(t["dict_title"])
+        st.dataframe(load_data_dictionary(), use_container_width=True, hide_index=True)
